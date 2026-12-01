@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanh toán đơn hàng - Đá Phong Thủy Hoàng Gia Bảo</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/owl.carousel@2.3.4/dist/assets/owl.carousel.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/owl.carousel@2.3.4/dist/assets/owl.theme.default.min.css">
+  <link rel="stylesheet" href="style/style.css">
+</head>
+
+<body>
+  <site-header></site-header>
+
+  <main>
+    <section class="cart-page-section">
+      <div class="container">
+        <nav class="breadcrumb-list product-detail__breadcrumb">
+          <a href="index.html" class="breadcrumb-list__link">Trang chủ</a>
+          <span class="breadcrumb-list__sep">/</span>
+          <a href="thach-anh-vun.html" class="breadcrumb-list__link">Thạch anh vụn</a>
+          <span class="breadcrumb-list__sep">/</span>
+          <a href="thach-anh-ngu-sac.html" class="breadcrumb-list__link">Đá thạch anh ngũ sắc</a>
+          <span class="breadcrumb-list__sep">/</span>
+          <a href="chi-tiet-san-pham.html" class="breadcrumb-list__link">Thạch anh ngũ sắc thô công dụng rải móng nhà</a>
+          <span class="breadcrumb-list__sep">/</span>
+          <span class="breadcrumb-list__current">Thanh toán</span>
+        </nav>
+
+        <h1 class="section-title cart-page__title">Thanh toán đơn hàng</h1>
+
+        <form class="row checkout-form">
+          <div class="col-12 col-lg-7">
+            <div class="checkout-card">
+              <div class="checkout-card__title">Thông tin nhận hàng</div>
+
+              <div class="checkout-form__grid">
+                <input type="text" class="checkout-field" placeholder="Tên người nhận *" required>
+                <input type="tel" class="checkout-field" placeholder="Số điện thoại người nhận *" required>
+              </div>
+
+              <div class="checkout-label">Địa chỉ nhận hàng ( Sau sát nhập ) <span>*</span></div>
+
+              <div class="checkout-form__grid">
+                <select class="checkout-field" required>
+                  <option value="">Chọn Tỉnh/Thành phố *</option>
+                  <option value="hn">Hà Nội</option>
+                  <option value="hcm">TP. Hồ Chí Minh</option>
+                  <option value="dn">Đà Nẵng</option>
+                </select>
+                <select class="checkout-field" required>
+                  <option value="">Phường/Xã *</option>
+                  <option value="co-nhue">Cổ Nhuế</option>
+                  <option value="nghia-tan">Nghĩa Tân</option>
+                </select>
+              </div>
+
+              <input type="text" class="checkout-field checkout-field--full"
+                placeholder="Nhập địa chỉ cụ thể *. VD: Số nhà, tên đường..." required>
+
+              <textarea class="checkout-textarea" placeholder="Lời nhắn của bạn"></textarea>
+            </div>
+
+            <div class="checkout-card">
+              <div class="checkout-card__title">Phương thức thanh toán</div>
+
+              <label class="payment-option">
+                <input type="radio" name="payment_method" value="cod" checked>
+                <span class="payment-option__icon">
+                  <img src="image/icon-pay-cod.svg" alt="Thanh toán khi nhận hàng" class="img-fluid">
+                </span>
+                <span class="payment-option__text">Thanh toán khi nhận hàng</span>
+              </label>
+
+              <label class="payment-option">
+                <input type="radio" name="payment_method" value="qrpay">
+                <span class="payment-option__icon">
+                  <img src="image/icon-pay-qr.svg" alt="QRPay" class="img-fluid">
+                </span>
+                <span class="payment-option__text">QRPay</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <div class="checkout-card">
+              <div class="checkout-card__title">Đơn mua ( 3 sản phẩm )</div>
+
+              <div class="checkout-item">
+                <div class="checkout-item__thumb">
+                  <img src="image/ngusac-1.jpg" alt="Thạch anh ngũ sắc thô công dụng rải móng nhà" class="img-fluid w-100">
+                </div>
+                <div class="checkout-item__body">
+                  <div class="checkout-item__title">Thạch anh ngũ sắc thô công dụng rải móng nhà</div>
+                  <div class="checkout-item__meta">
+                    <span>
+                      <span class="checkout-item__price">25.000đ</span>
+                      <span class="checkout-item__qty">SL: 10</span>
+                    </span>
+                    <span class="checkout-item__total">250.000đ</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="checkout-item">
+                <div class="checkout-item__thumb">
+                  <img src="image/ngusac-1.jpg" alt="Thạch anh ngũ sắc thô công dụng rải móng nhà" class="img-fluid w-100">
+                </div>
+                <div class="checkout-item__body">
+                  <div class="checkout-item__title">Thạch anh ngũ sắc thô công dụng rải móng nhà</div>
+                  <div class="checkout-item__meta">
+                    <span>
+                      <span class="checkout-item__price">25.000đ</span>
+                      <span class="checkout-item__qty">SL: 10</span>
+                    </span>
+                    <span class="checkout-item__total">250.000đ</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="checkout-item">
+                <div class="checkout-item__thumb">
+                  <img src="image/ngusac-1.jpg" alt="Thạch anh ngũ sắc thô công dụng rải móng nhà" class="img-fluid w-100">
+                </div>
+                <div class="checkout-item__body">
+                  <div class="checkout-item__title">Thạch anh ngũ sắc thô công dụng rải móng nhà</div>
+                  <div class="checkout-item__meta">
+                    <span>
+                      <span class="checkout-item__price">25.000đ</span>
+                      <span class="checkout-item__qty">SL: 10</span>
+                    </span>
+                    <span class="checkout-item__total">250.000đ</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cart-summary">
+              <div class="checkout-card__title">Chi tiết thanh toán</div>
+
+              <div class="cart-summary__row">
+                <span>Tạm tính ( 3 sản phẩm ):</span>
+                <strong>750.000đ</strong>
+              </div>
+              <div class="cart-summary__row">
+                <span>Phí vận chuyển:</span>
+                <strong>150.000đ</strong>
+              </div>
+              <div class="cart-summary__total-row">
+                <span>Tổng tiền:</span>
+                <span class="cart-summary__total">900.000đ</span>
+              </div>
+
+              <label class="checkout-terms">
+                <input type="checkbox" checked required>
+                <span>Tôi đã đọc &amp; đồng ý với <a href="#">Điều khoản dịch vụ</a> &amp; <a href="#">Chính sách bảo mật</a> của cửa hàng</span>
+              </label>
+
+              <button type="submit" class="btn-cta btn-cta--block">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.5"/><path d="M12 2.5A4.75 4.75 0 0 1 12 12A4.75 4.75 0 0 0 12 21.5A9.5 9.5 0 0 1 12 2.5Z" fill="currentColor"/><circle cx="12" cy="7.25" r="1.35" fill="#fff"/><circle cx="12" cy="16.75" r="1.35" fill="currentColor"/></svg>
+                <span>Xác nhận mua hàng</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <site-footer></site-footer>
+
+  <div class="modal fade" id="orderSuccessModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered order-modal__dialog">
+      <div class="modal-content order-modal__content">
+        <div class="modal-body order-modal__body">
+          <div class="order-modal__icon">
+            <img src="image/icon-order-success.svg" alt="Mua hàng thành công" class="img-fluid w-100">
+          </div>
+          <h2 class="order-modal__title">Mua hàng thành công</h2>
+          <div class="order-modal__desc">Đơn hàng của bạn đã được ghi nhận và đang được xử lý. Chúng tôi sẽ sớm xác nhận đơn hàng và gửi thông tin cập nhật đến bạn qua email hoặc số điện thoại đã đăng ký.</div>
+
+          <div class="order-modal__info">
+            <div class="order-modal__row">
+              <span>Thời gian giao hàng dự kiến</span>
+              <strong>26/11/2026 - 27/11/2026</strong>
+            </div>
+            <div class="order-modal__row">
+              <span>Phương thức thanh toán</span>
+              <strong class="order-modal__payment">Thanh toán khi nhận hàng</strong>
+            </div>
+          </div>
+
+          <div class="order-modal__actions">
+            <a href="index.html" class="btn-dark-cta">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.5"/><path d="M12 2.5A4.75 4.75 0 0 1 12 12A4.75 4.75 0 0 0 12 21.5A9.5 9.5 0 0 1 12 2.5Z" fill="currentColor"/><circle cx="12" cy="7.25" r="1.35" fill="#523510"/><circle cx="12" cy="16.75" r="1.35" fill="currentColor"/></svg>
+              <span>Trang chủ</span>
+            </a>
+            <a href="thach-anh-vun.html" class="btn-cta">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.5"/><path d="M12 2.5A4.75 4.75 0 0 1 12 12A4.75 4.75 0 0 0 12 21.5A9.5 9.5 0 0 1 12 2.5Z" fill="currentColor"/><circle cx="12" cy="7.25" r="1.35" fill="#fff"/><circle cx="12" cy="16.75" r="1.35" fill="currentColor"/></svg>
+              <span>Xem sản phẩm khác</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="qrPayModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered order-modal__dialog">
+      <div class="modal-content order-modal__content">
+        <div class="modal-body order-modal__body">
+          <h2 class="qr-modal__title">Thanh toán đơn mua</h2>
+          <div class="order-modal__desc">Vui lòng quét mã QR bên dưới để thực hiện giao dịch.</div>
+
+          <div class="order-modal__info">
+            <div class="qr-modal__box">
+              <div class="qr-modal__img">
+                <img src="image/qr-code.png" alt="Mã QR thanh toán" class="img-fluid w-100">
+              </div>
+              <div class="qr-modal__owner">Hộ Kinh Doanh xxxxxx</div>
+
+              <div class="order-modal__row">
+                <span>Thời gian QR còn hiệu lực:</span>
+                <strong class="qr-modal__timer">10:00:00</strong>
+              </div>
+              <div class="order-modal__row">
+                <span>Tổng tiền:</span>
+                <span class="qr-modal__total">900.000đ</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="#" class="qr-modal__cancel" data-dismiss="modal">
+            <span>Hủy bỏ thanh toán</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 2L12 12M12 2L2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/owl.carousel@2.3.4/dist/owl.carousel.min.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/slide.js"></script>
+</body>
+
+</html>
