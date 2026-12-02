@@ -19,6 +19,7 @@
     --text-link: #b13512;
     --about-subtitle: #5b3a14;
     --about-brand: #852716;
+    --gradient-about-year: linear-gradient(180deg, #846948 0%, #614118 100%);
     --text-black: #000000;
     --text-white: #ffffff;
     --text-white-muted: rgba(255, 255, 255, 0.72);
@@ -2039,7 +2040,14 @@ site-footer {
 
 .about-story__year {
     display: inline-block;
-    max-width: 342px;
+    font-size: 96px;
+    line-height: 1;
+    font-weight: var(--fw-extrabold);
+    letter-spacing: -0.02em;
+    background: var(--gradient-about-year);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
     margin-bottom: 24px;
 }
 
@@ -2189,6 +2197,7 @@ site-footer {
 
 .vision-card {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     height: 100%;
     border-radius: 8px;
     background-color: var(--primary-icon);
@@ -2210,6 +2219,7 @@ site-footer {
     grid-area: 1 / 1;
     position: relative;
     z-index: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -4477,6 +4487,10 @@ select.checkout-field {
         font-size: 38px;
     }
 
+    .about-story__year {
+        font-size: 72px;
+    }
+
     .about-banner__subtitle {
         font-size: 30px;
     }
@@ -4543,7 +4557,7 @@ select.checkout-field {
         margin-top: 20px;
     }
 
-    .checkout-form > .col-lg-7 {
+    .checkout-form>.col-lg-7 {
         margin-bottom: 16px;
     }
 
@@ -4616,20 +4630,54 @@ select.checkout-field {
     }
 
     .vision-section {
-        padding: 40px 0 48px;
+        padding: 36px 0;
     }
 
     .vision-section__title {
-        margin-bottom: 24px;
+        font-size: 26px !important;
+        margin-bottom: 20px;
+    }
+
+    .vision-col--left {
+        margin-bottom: 16px;
+    }
+
+    .vision-card__bg {
+        display: none;
     }
 
     .vision-card__inner {
-        padding: 24px 20px;
+        padding: 20px 16px;
+    }
+
+    .vision-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        white-space: nowrap;
+        gap: 16px;
+        margin-bottom: 20px;
+        scrollbar-width: none;
+    }
+
+    .vision-tabs::-webkit-scrollbar {
+        display: none;
     }
 
     .vision-tab {
+        flex: 0 0 auto;
+        font-size: 14px;
+        padding: 0 4px 12px;
+    }
+
+    .vision-pane__title {
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+
+    .vision-footer {
+        margin-top: 20px;
+        gap: 12px;
         font-size: 13px;
-        padding: 0 6px 12px;
     }
 
     .about-stats__inner {
@@ -4653,11 +4701,33 @@ select.checkout-field {
     }
 
     .about-story {
-        padding: 40px 0 48px;
+        padding: 40px 0 30px;
     }
 
     .about-story__title {
         font-size: 30px;
+    }
+
+    .about-story__year {
+        font-size: 56px;
+        margin-bottom: 16px;
+    }
+
+    .about-values__inner {
+        padding: 36px 0;
+    }
+
+    .about-values__title {
+        margin-bottom: 18px;
+    }
+
+    .about-value-card {
+        padding: 14px 16px;
+    }
+
+    .about-value-card__title {
+        font-size: 16px;
+        line-height: 1.4;
     }
 
     .about-banner__bg {
@@ -4665,9 +4735,17 @@ select.checkout-field {
         min-height: 0;
     }
 
+    .about-banner__bg img {
+        height: 100%;
+        object-fit: cover;
+    }
+
     .about-banner__overlay {
         padding: 32px 0;
-        background: none;
+    }
+
+    .about-story__desc {
+        font-size: 14px;
     }
 
     .about-banner__content {
