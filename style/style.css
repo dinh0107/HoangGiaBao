@@ -18,6 +18,7 @@
     --text-muted: #7a7a7a;
     --text-link: #b13512;
     --about-subtitle: #5b3a14;
+    --about-brand: #852716;
     --text-black: #000000;
     --text-white: #ffffff;
     --text-white-muted: rgba(255, 255, 255, 0.72);
@@ -1959,8 +1960,11 @@ site-footer {
 }
 
 .about-banner__brand {
-    display: block;
-    margin: 0 auto;
+    font-size: 64px;
+    line-height: 1.15;
+    font-weight: var(--fw-extrabold);
+    color: var(--about-brand);
+    letter-spacing: -0.02em;
 }
 
 /* Breadcrumb */
@@ -4477,6 +4481,10 @@ select.checkout-field {
         font-size: 30px;
     }
 
+    .about-banner__brand {
+        font-size: 48px;
+    }
+
     .footer-left {
         margin-bottom: 36px;
     }
@@ -4668,6 +4676,10 @@ select.checkout-field {
 
     .about-banner__subtitle {
         font-size: 24px;
+    }
+
+    .about-banner__brand {
+        font-size: 36px;
     }
 
     .header-action-btn--search {
