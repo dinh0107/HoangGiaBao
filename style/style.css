@@ -5081,6 +5081,15 @@ select.checkout-field {
         font-size: 16px;
     }
 
+    .search-results-header .all-products__title {
+        margin-bottom: 4px;
+    }
+
+    .search-section__count {
+        margin-top: 0;
+        margin-bottom: 16px;
+    }
+
     .product-detail__meta {
         gap: 6px 12px;
         font-size: 13px;
@@ -5347,6 +5356,11 @@ select.checkout-field {
 
     .search-page__form {
         flex-direction: column;
+    }
+
+    .search-page__input-wrap {
+        flex: none;
+        width: 100%;
     }
 
     .search-page__submit {
