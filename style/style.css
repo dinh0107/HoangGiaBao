@@ -3104,6 +3104,10 @@ site-footer {
     margin-bottom: 14px;
 }
 
+.product-detail__breadcrumb--mobile {
+    display: none;
+}
+
 .product-detail__title {
     color: var(--text-dark);
     margin-bottom: 12px;
@@ -4563,6 +4567,15 @@ select.checkout-field {
 
     .product-gallery {
         margin-bottom: 20px;
+    }
+
+    .product-detail__breadcrumb--mobile {
+        display: flex;
+        margin-bottom: 12px;
+    }
+
+    .col-lg-7 > .product-detail__breadcrumb {
+        display: none;
     }
 
     .product-sticky-buy {
