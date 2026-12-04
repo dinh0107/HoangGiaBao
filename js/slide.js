@@ -244,21 +244,30 @@ $(function () {
     }
   };
 
+  var timer;
+  var startTimer = function () {
+    clearInterval(timer);
+    timer = setInterval(function () { shuffleStep(1); }, 5000);
+  };
+
   $section.find('.product-nav__btn--next').on('click', function (e) {
     e.preventDefault();
     shuffleStep(1);
+    startTimer();
   });
 
   $section.find('.product-nav__btn--prev').on('click', function (e) {
     e.preventDefault();
     shuffleStep(-1);
+    startTimer();
   });
 
-  var timer = setInterval(function () { shuffleStep(1); }, 5000);
-  $section.on('mouseenter', function () { clearInterval(timer); });
-  $section.on('mouseleave', function () {
-    clearInterval(timer);
-    timer = setInterval(function () { shuffleStep(1); }, 5000);
+  startTimer();
+  $deck.on('mouseenter', function () {
+    if ($(window).width() >= 992) clearInterval(timer);
+  });
+  $deck.on('mouseleave', function () {
+    if ($(window).width() >= 992) startTimer();
   });
 });
 
@@ -569,12 +578,69 @@ $(function () {
     });
   }
 
-  $('.news-toc__link').on('click', function (e) {
+  var $newsToc = $('.news-toc');
+  var $newsArticle = $('.product-article');
+  if ($newsToc.length && $newsArticle.length) {
+    var $tocList = $newsToc.find('.news-toc__list').empty();
+    var $headings = $newsArticle.find('h2, h3, h4, h5, h6').filter(function () {
+      return $.trim($(this).text()) !== '';
+    });
+
+    if (!$headings.length) {
+      $newsToc.hide();
+      $('.news-toc__fab').hide();
+    } else {
+      $headings.each(function (i) {
+        var $h = $(this);
+        var id = $h.attr('id');
+        if (!id) {
+          id = 'sec-' + (i + 1);
+          $h.attr('id', id);
+        }
+        var level = parseInt(this.tagName.slice(1), 10);
+        var cls = 'news-toc__link' + (level > 2 ? ' news-toc__link--sub news-toc__link--l' + level : '') + (i === 0 ? ' is-active' : '');
+        var $link = $('<a>', { href: '#' + id, 'class': cls }).text($.trim($h.text()));
+        $tocList.append($('<li>').append($link));
+      });
+
+      $(window).on('scroll.newsToc', function () {
+        var scrollPos = $(window).scrollTop() + 120;
+        var activeId = $headings.first().attr('id');
+        $headings.each(function () {
+          if ($(this).offset().top <= scrollPos) {
+            activeId = $(this).attr('id');
+          }
+        });
+        $tocList.find('.news-toc__link').removeClass('is-active');
+        $tocList.find('.news-toc__link[href="#' + activeId + '"]').addClass('is-active');
+      });
+    }
+  }
+
+  $(document).on('click', '.news-toc__fab', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    $('.news-toc, .policy-nav').toggleClass('is-open');
+  });
+
+  $(document).on('click', '.news-toc__close', function (e) {
+    e.preventDefault();
+    $('.news-toc, .policy-nav').removeClass('is-open');
+  });
+
+  $(document).on('click', function (e) {
+    if (!$(e.target).closest('.news-toc, .policy-nav, .news-toc__fab').length) {
+      $('.news-toc, .policy-nav').removeClass('is-open');
+    }
+  });
+
+  $(document).on('click', '.news-toc__link', function (e) {
     var target = $(this).attr('href');
     if (target && target.charAt(0) === '#' && $(target).length) {
       e.preventDefault();
       $(this).closest('.news-toc__list').find('.news-toc__link').removeClass('is-active');
       $(this).addClass('is-active');
+      $('.news-toc').removeClass('is-open');
       $('html, body').animate({ scrollTop: $(target).offset().top - 96 }, 300);
     }
   });
@@ -672,6 +738,7 @@ $(function () {
       e.preventDefault();
       var target = $(this).attr('href');
       activatePolicyTab(target);
+      $('.policy-nav').removeClass('is-open');
       if (history.replaceState) {
         history.replaceState(null, '', target);
       }
